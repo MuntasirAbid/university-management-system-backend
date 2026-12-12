@@ -24,6 +24,7 @@ router.get(
 
 router.patch(
   "/:departmentId",
+  auth("admin", "superAdmin"),
   validateRequest(
     academicDepartmentValidation.updateAcademicDepartmentValidationSchema
   ),

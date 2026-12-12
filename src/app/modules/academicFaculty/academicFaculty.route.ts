@@ -21,6 +21,7 @@ router.get("/:facultyId", AcademicFacultyControllers.getSingleAcademicFaculty);
 
 router.patch(
   "/:facultyId",
+  auth("admin", "superAdmin"),
   validateRequest(
     academicFacultyValidation.updateAcademicFacultyValidationSchema
   ),
