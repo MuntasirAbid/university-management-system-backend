@@ -8,7 +8,8 @@
     "start:prod": "node ./dist/server.js",
     "build": "tsc",
     "lint": "eslint .",
-    "test": "jest --no-watchman"
+    "test": "jest --no-watchman",
+    "seed:demo": "node scripts/seed-demo.mjs"
   },
   "keywords": [],
   "author": "Muntasir Abid",
