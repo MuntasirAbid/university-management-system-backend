@@ -11,6 +11,11 @@ app.use(express.json());
 app.use(cookieParser());
 app.use(cors({ origin: "http://localhost:5173", credentials: true }));
 
+//health check
+app.get("/", (req, res) => {
+  res.json({ success: true, message: "University Management System API is running" });
+});
+
 //application routes
 app.use("/api/v1", router);
 
