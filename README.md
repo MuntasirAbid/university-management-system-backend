@@ -1,5 +1,7 @@
 # 🎓 University Management System - Backend
 
+[![CI](https://github.com/MuntasirAbid/university-management-system-backend/actions/workflows/ci.yml/badge.svg)](https://github.com/MuntasirAbid/university-management-system-backend/actions/workflows/ci.yml)
+
 A scalable, secure, and modular university management system built with **TypeScript**, **Express**, and **MongoDB**. This RESTful API is designed for managing academic users, courses, faculties, semesters, and registrations with robust role-based access and data validation.
 
 > **About:** I designed and built this project myself, from the data model and role-based access rules to the API and tests.
