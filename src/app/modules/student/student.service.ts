@@ -114,7 +114,7 @@ const deleteStudentFromDB = async (id: string) => {
     await session.endSession();
 
     return deletedStudent;
-  } catch (error) {
+  } catch {
     await session.abortTransaction();
     await session.endSession();
     throw new Error("Failed to delete student");

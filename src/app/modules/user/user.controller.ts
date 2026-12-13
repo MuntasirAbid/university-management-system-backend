@@ -2,9 +2,8 @@ import { userServices } from "./user.service";
 import sendResponse from "../../utils/sendResponse";
 import status from "http-status";
 import catchAsync from "../../utils/catchAsync";
-import AppError from "../../errors/AppError";
 
-const createStudent = catchAsync(async (req, res, next) => {
+const createStudent = catchAsync(async (req, res) => {
   const { password, student: studentData } = req.body;
 
   const result = await userServices.createStudentIntoDB(
@@ -21,7 +20,7 @@ const createStudent = catchAsync(async (req, res, next) => {
   });
 });
 
-const createFaculty = catchAsync(async (req, res, next) => {
+const createFaculty = catchAsync(async (req, res) => {
   const { password, faculty: facultyData } = req.body;
 
   const result = await userServices.createFacultyIntoDB(
@@ -38,7 +37,7 @@ const createFaculty = catchAsync(async (req, res, next) => {
   });
 });
 
-const createAdmin = catchAsync(async (req, res, next) => {
+const createAdmin = catchAsync(async (req, res) => {
   const { password, admin: adminData } = req.body;
 
   const result = await userServices.createAdminIntoDB(

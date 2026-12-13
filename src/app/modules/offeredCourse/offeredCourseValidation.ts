@@ -1,4 +1,4 @@
-import { string, z } from "zod";
+import { z } from "zod";
 import { Days } from "./offeredCourse.const";
 
 const timeStringSchema = z.string().refine(

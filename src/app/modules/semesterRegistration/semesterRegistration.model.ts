@@ -1,7 +1,6 @@
 import mongoose, { Schema } from "mongoose";
 import { TSemesterRegistration } from "./semesterRegistration.interface";
 import { SemesterRegistrationStatus } from "./semesterRegistration.const";
-import { timeStamp } from "console";
 
 const semesterRegistrationSchema = new mongoose.Schema<TSemesterRegistration>(
   {

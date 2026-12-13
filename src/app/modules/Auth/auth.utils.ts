@@ -1,5 +1,3 @@
-import { string } from "zod";
-import config from "../../config";
 import jwt, { JwtPayload } from "jsonwebtoken";
 
 export const createToken = (

@@ -16,12 +16,11 @@ import {
   generateFacultyId,
   generateStudentId,
 } from "./user.utils";
-import { verifyToken } from "../Auth/auth.utils";
 import { sendImageToCloudinary } from "../../utils/sendImageToCloudinary";
 import { TAdmin } from "../Admin/admin.interface";
 
 const createStudentIntoDB = async (
-  file: any,
+  file: Express.Multer.File | undefined,
   password: string,
   payload: TStudent
 ) => {
@@ -86,15 +85,15 @@ const createStudentIntoDB = async (
     await session.commitTransaction();
     await session.endSession();
     return newStudent;
-  } catch (err: any) {
+  } catch (err) {
     await session.abortTransaction();
     await session.endSession();
-    throw new Error(err);
+    throw new Error(String(err));
   }
 };
 
 const createFacultyIntoDB = async (
-  file: any,
+  file: Express.Multer.File | undefined,
   password: string,
   payload: TFaculty
 ) => {
@@ -157,15 +156,15 @@ const createFacultyIntoDB = async (
     await session.endSession();
 
     return newFaculty;
-  } catch (err: any) {
+  } catch (err) {
     await session.abortTransaction();
     await session.endSession();
-    throw new Error(err);
+    throw new Error(String(err));
   }
 };
 
 const createAdminIntoDB = async (
-  file: any,
+  file: Express.Multer.File | undefined,
   password: string,
   payload: TAdmin
 ) => {
@@ -216,10 +215,10 @@ const createAdminIntoDB = async (
     await session.endSession();
 
     return newAdmin;
-  } catch (err: any) {
+  } catch (err) {
     await session.abortTransaction();
     await session.endSession();
-    throw new Error(err);
+    throw new Error(String(err));
   }
 };
 

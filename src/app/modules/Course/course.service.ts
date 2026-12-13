@@ -116,7 +116,7 @@ const updateCourseIntoDB = async (id: string, payload: Partial<TCourse>) => {
     }
     await session.commitTransaction();
     await session.endSession();
-  } catch (err) {
+  } catch {
     await session.abortTransaction();
     await session.endSession();
     throw new AppError(status.BAD_REQUEST, "Failed to update course");

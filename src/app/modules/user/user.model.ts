@@ -29,6 +29,7 @@ const userSchema = new Schema<TUser, UserModel>(
 
 //pre save middleware/hook : will work on save() create()
 userSchema.pre("save", async function (next) {
+  // eslint-disable-next-line @typescript-eslint/no-this-alias
   const user = this;
   //hashing password and saving to DB
   user.password = await bcrypt.hash(

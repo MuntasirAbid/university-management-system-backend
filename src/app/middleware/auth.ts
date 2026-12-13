@@ -23,13 +23,14 @@ const auth = (...requiredRoles: TUserRole[]) => {
         token,
         config.jwt_access_secret as string
       ) as JwtPayload;
-    } catch (error: any) {
+    } catch (error) {
       // Check for specific JWT error
-      if (error.name === "TokenExpiredError") {
+      const errorName = (error as { name?: string }).name;
+      if (errorName === "TokenExpiredError") {
         throw new AppError(status.UNAUTHORIZED, "jwt expired");
       }
 
-      if (error.name === "JsonWebTokenError") {
+      if (errorName === "JsonWebTokenError") {
         throw new AppError(status.UNAUTHORIZED, "Invalid token");
       }
 

@@ -196,10 +196,10 @@ const deleteSemesterRegistrationFromDB = async (id: string) => {
     await session.endSession();
 
     return null;
-  } catch (err: any) {
+  } catch (err) {
     await session.abortTransaction();
     await session.endSession();
-    throw new Error(err);
+    throw new Error(String(err));
   }
 };
 
