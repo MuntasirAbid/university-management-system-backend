@@ -64,7 +64,7 @@ All incoming POST/PATCH routes are protected with validateRequest() middleware.
 
 ## ⚡ Getting started
 
-Requirements: Node.js 18+ and a MongoDB database (local or Atlas).
+Requirements: Node.js 18+ and a MongoDB database (local or Atlas). The matching frontend lives in [university-management-frontend](https://github.com/MuntasirAbid/university-management-frontend).
 
 ```bash
 git clone https://github.com/MuntasirAbid/university-management-system-backend.git
@@ -74,56 +74,41 @@ cp .env.example .env     # then fill in your own values
 npm run start:dev        # http://localhost:8000
 ```
 
-`.env.example` lists every variable the app reads (database, JWT secrets, Cloudinary, SMTP, super admin password). On first start a super admin (id `0001`) is seeded using `SUPER_ADMIN_PASSWORD`, and you can log in with `POST /api/v1/auth/login`.
+`.env` should contain the following (the same variables as `.env.example`):
 
-## 📦 Installation
-Clone the repository
-
-git clone https://github.com/MuntasirAbid/university-management-system-backend.git
-
-cd university-management-system-backend
-
-## Install dependencies
-
-npm install
-
-## Create .env file
-
-Create a .env file in the root directory and copy the following:
-
-##App Configuration
-
-PORT=5000
+```env
+# App configuration
 NODE_ENV=development
+PORT=8000
 
-##Database
+# Database
+DATABASE_URL=mongodb://localhost:27017/university-management-system
 
-DATABASE_URL=mongodb+srv://:@cluster.mongodb.net/dbname
+# Bcrypt and default credentials
+BCRYPT_SALT_ROUND=12
+DEFAULT_PASS=change-me-default-password
+SUPER_ADMIN_PASSWORD=change-me-super-admin-password
 
-Default Credentials
-
-DEFAULT_PASS=student123
-
-##Bcrypt
-
-BCRYPT_SALT_ROUND=10
-
-##JWT Authentication
-
-JWT_ACCESS_SECRET=your_access_token_secret
-JWT_REFRESH_SECRET=your_refresh_token_secret
+# JWT authentication
+JWT_ACCESS_SECRET=replace-with-a-long-random-string
+JWT_REFRESH_SECRET=replace-with-another-long-random-string
 JWT_ACCESS_EXPIRES_IN=1d
-JWT_REFRESH_EXPIRES_IN=7d
+JWT_REFRESH_EXPIRES_IN=365d
 
-##Password Reset UI
+# Password reset UI
+RESET_PASSWORD_UI_LINK=http://localhost:5173/reset-password
 
-RESET_PASSWORD_UI_LINK=https://yourfrontend.com/reset-password
+# Cloudinary (image upload)
+CLOUDINARY_CLOUD_NAME=your-cloud-name
+CLOUDINARY_API_KEY=your-api-key
+CLOUDINARY_API_SECRET=your-api-secret
 
-##Cloudinary (Image Upload)
+# SMTP (password reset emails)
+SMTP_USER=your-email@gmail.com
+SMTP_PASS=your-gmail-app-password
+```
 
-CLOUDINARY_CLOUD_NAME=your_cloud_name
-CLOUDINARY_API_KEY=your_cloudinary_api_key
-CLOUDINARY_API_SECRET=your_cloudinary_api_secret
+On first start a super admin (id `0001`) is seeded using `SUPER_ADMIN_PASSWORD`, and you can log in with `POST /api/v1/auth/login`.
 
 ## 🧰 Scripts
 
