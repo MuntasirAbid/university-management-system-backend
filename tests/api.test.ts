@@ -5,7 +5,7 @@ import app from "../src/app";
 import { User } from "../src/app/modules/user/user.model";
 import { createToken } from "../src/app/modules/Auth/auth.utils";
 
-let mongo: MongoMemoryServer;
+let mongo: MongoMemoryServer | undefined;
 
 const tokenFor = (userId: string, role: string) =>
   createToken({ userId, role }, process.env.JWT_ACCESS_SECRET as string, "1h");
@@ -31,8 +31,8 @@ beforeAll(async () => {
 });
 
 afterAll(async () => {
-  await mongoose.disconnect();
-  await mongo.stop();
+  if (mongoose.connection.readyState !== 0) await mongoose.disconnect();
+  await mongo?.stop();
 });
 
 describe("root route", () => {
